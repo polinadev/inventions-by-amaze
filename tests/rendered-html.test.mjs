@@ -19,8 +19,14 @@ test("server-renders the complete Inventions site", async () => {
   const html = await response.text();
   assert.match(html, /<title>Cocktail Bar in Old Montreal \| Inventions by A\\Maze<\/title>/i);
   assert.match(html, /A cocktail laboratory in Old Montreal/i);
-  assert.match(html, /No escape game required/i);
+  assert.match(html, /Inventions is a Tesla-inspired cocktail bar inside A\\Maze Old Port/);
+  assert.match(html, /No escape game booking is required to visit the bar/);
+  assert.match(html, /inventions-primary-wordmark\.webp/);
+  assert.match(html, /inventions-primary-wordmark-compact\.webp/);
+  assert.match(html, /class="cta-arrow"[^>]*>→<\/span>/);
+  assert.doesNotMatch(html, /↗|↘|↖/);
   assert.match(html, /Read its story/);
+  assert.match(html, /Smoky · bittersweet · citrus · herbal/);
   assert.match(html, /The Science Experiment/);
   assert.doesNotMatch(html, /Glassware|Appearance|Garnish/);
   assert.match(html, /Tesla’s Enigmas/);
@@ -38,7 +44,10 @@ test("server-renders the complete French version", async () => {
   assert.match(html, /<title>Bar à cocktails dans le Vieux-Montréal \| Inventions par A\\Maze<\/title>/i);
   assert.match(html, /lang="fr"/);
   assert.match(html, /Un laboratoire de cocktails dans le Vieux-Montréal/);
-  assert.match(html, /Aucun jeu d’évasion requis/);
+  assert.match(html, /Inventions est un bar à cocktails inspiré de Tesla situé chez A\\Maze Vieux-Port/);
+  assert.match(html, /Aucune réservation de jeu d’évasion n’est nécessaire pour visiter le bar/);
+  assert.match(html, /class="cta-arrow"[^>]*>→<\/span>/);
+  assert.doesNotMatch(html, /↗|↘|↖/);
   assert.match(html, /L’Expérience scientifique/);
   assert.match(html, /Les énigmes de Tesla/);
   assert.match(html, /Le coffre du mort/);
@@ -70,5 +79,9 @@ test("server-renders focused SEO and event pages", async () => {
     assert.match(html, /Inventions/i, path);
   }
   assert.match(await (await render("/private-events")).text(), /Make the bar yours/i);
+  const menu = await (await render("/menu")).text();
+  assert.match(menu, /<h1 id="menu-title">Cocktail menu<\/h1>/);
+  assert.match(menu, /Read its story/);
+  assert.match(menu, /Smoky · bittersweet · citrus · herbal/);
   assert.match(await (await render("/faq")).text(), /Can I come without playing an escape game/i);
 });

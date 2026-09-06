@@ -2,7 +2,8 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { BrandLockup } from "./brand-lockup";
+import { CtaArrow } from "./cta-arrow";
+import { SecondaryHeader } from "./secondary-header";
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const sitePath = (path = "") => `${BASE_PATH}${path.replace(/^\/+/, "")}`;
@@ -32,11 +33,11 @@ export function TeamBuildingPage({ locale = "en", mode = "team" }: { locale?: Lo
 
   return (
     <main className="team-page" lang={locale}>
-      <header className="team-header">
-        <a className="brand" href={homeUrl} aria-label={isFr ? "Accueil — Inventions par A Maze" : "Inventions by A Maze home"}><BrandLockup locale={locale} compact /></a>
-        <nav aria-label={isFr ? "Navigation de l’événement" : "Event navigation"}><a href={homeUrl}>{isFr ? "Le bar" : "The bar"}</a><a href="#formats">{isFr ? "Formules" : "Formats"}</a><a href="#inquiry">{isFr ? "Demande" : "Inquiry"}</a></nav>
-        <a className="language-link" href={languageUrl} hrefLang={isFr ? "en-CA" : "fr-CA"} lang={isFr ? "en" : "fr"}>{isFr ? "EN" : "FR"}</a>
-      </header>
+      <SecondaryHeader locale={locale} homeUrl={homeUrl} languageUrl={languageUrl} navItems={[
+        { href: homeUrl, label: isFr ? "Le bar" : "The bar" },
+        { href: "#formats", label: isFr ? "Formules" : "Formats" },
+        { href: "#inquiry", label: isFr ? "Demande" : "Inquiry" },
+      ]} />
 
       <section className="team-hero">
         <div className="team-hero-copy">
@@ -48,7 +49,7 @@ export function TeamBuildingPage({ locale = "en", mode = "team" }: { locale?: Lo
           <div className="hero-actions"><a className="button button-solid" href="#inquiry">{isFr ? "Vérifier la disponibilité" : "Check availability"}</a><a className="button" href="#formats">{isFr ? "Voir les formules" : "See event formats"}</a></div>
           <div className="team-facts"><span>{isFr ? "Jusqu’à 25 à l’intérieur" : "Up to 25 indoors"}</span><span>{isFr ? "Soumission personnalisée" : "Custom quote"}</span><span>{isFr ? "Jeux facultatifs" : "Games optional"}</span></div>
         </div>
-        <div className="team-hero-image"><img src={sitePath("images/private-events-lounge.jpg")} alt={isFr ? "Le salon d’Inventions disponible pour les événements privés" : "The Inventions lounge available for private events"} fetchPriority="high" decoding="async" width="1800" height="1285" /></div>
+        <div className="team-hero-image"><picture><source media="(max-width: 640px)" srcSet={sitePath("images/private-events-lounge-720.webp")} /><source media="(max-width: 1200px)" srcSet={sitePath("images/private-events-lounge-1200.webp")} /><img src={sitePath("images/private-events-lounge-1600.webp")} alt={isFr ? "Le salon d’Inventions disponible pour les événements privés" : "The Inventions lounge available for private events"} fetchPriority="high" decoding="async" width="1600" height="1142" /></picture></div>
       </section>
 
       <section className="team-intro section-shell">
@@ -85,8 +86,8 @@ export function TeamBuildingPage({ locale = "en", mode = "team" }: { locale?: Lo
         <form onSubmit={sendInquiry} className="inquiry-form"><label>{isFr ? "Nom" : "Name"}<input name="name" required autoComplete="name" /></label><label>{isFr ? "Courriel" : "Email"}<input name="email" required type="email" autoComplete="email" /></label><label>{isFr ? "Date souhaitée" : "Preferred date"}<input name="date" type="date" /></label><label>{isFr ? "Nombre de personnes" : "Group size"}<input name="guests" type="number" min="2" max="30" /></label><label>{isFr ? "Type d’événement" : "Event type"}<select name="type" defaultValue=""><option value="" disabled>{isFr ? "Choisir" : "Choose"}</option><option>{isFr ? "5 à 7 d’entreprise" : "Corporate 5 à 7"}</option><option>{isFr ? "Anniversaire ou célébration" : "Birthday or celebration"}</option><option>Team building</option><option>{isFr ? "Autre" : "Other"}</option></select></label><label className="form-wide">{isFr ? "Détails" : "Details"}<textarea name="message" rows={5} placeholder={isFr ? "Horaire, nourriture, boissons, jeu facultatif…" : "Timing, food, drinks, optional game…"} /></label><button className="button button-solid form-wide" type="submit">{isFr ? "Préparer ma demande" : "Prepare my inquiry"}</button></form>
       </section>
 
-      <section className="event-source-note section-shell"><p>{isFr ? "Les forfaits de jeu sont présentés à partir des informations officielles A\\Maze Vieux-Port." : "Game packages are presented from official A\\Maze Old Port information."}</p><a href={OFFICIAL_GROUP_URLS[locale]} target="_blank" rel="noreferrer">{isFr ? "Voir la page officielle A\\Maze" : "View the official A\\Maze page"} ↗</a></section>
-      <footer className="team-footer"><a href={homeUrl}>{isFr ? "Retour à Inventions" : "Back to Inventions"} ↖</a><a href={AMAZE_URL} className="amaze-family"><span>{isFr ? "Une expérience de la famille" : "An experience from"}</span><img src={sitePath("images/amaze-official-logo.webp")} alt="A\\Maze" width="1000" height="203" /></a></footer>
+      <section className="event-source-note section-shell"><p>{isFr ? "Les forfaits de jeu sont présentés à partir des informations officielles A\\Maze Vieux-Port." : "Game packages are presented from official A\\Maze Old Port information."}</p><a href={OFFICIAL_GROUP_URLS[locale]} target="_blank" rel="noreferrer">{isFr ? "Voir la page officielle A\\Maze" : "View the official A\\Maze page"} <CtaArrow /></a></section>
+      <footer className="team-footer"><a href={homeUrl}>{isFr ? "Retour à Inventions" : "Back to Inventions"}</a><a href={AMAZE_URL} className="amaze-family"><span>{isFr ? "Une expérience de la famille" : "An experience from"}</span><img src={sitePath("images/amaze-official-logo.webp")} alt="A\\Maze" width="1000" height="203" /></a></footer>
     </main>
   );
 }

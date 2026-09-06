@@ -3,13 +3,14 @@ import { renderPath } from "../pages-server/render.mjs";
 
 const outputDirectory = new URL("../pages-dist/", import.meta.url);
 const template = await readFile(new URL("index.html", outputDirectory), "utf8");
-const origin = "https://polinadev.github.io/inventions-by-amaze";
+const origin = "https://inventionsmtl.com";
 const socialImage = `${origin}/images/inventions-social-preview.png`;
+const mapsUrl = "https://www.google.com/maps/place/A%5CMaze:+Escape+Game+Old+Port/@45.5027813,-73.5603544,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc91b14b4dabe19:0x895ec0f0dc0294de!8m2!3d45.5027776!4d-73.5577795!16s%2Fg%2F11fst7nf7c";
 
 const localBusiness = {
   "@type": "BarOrPub", "@id": `${origin}/#bar`, name: "Inventions by A\\Maze", url: `${origin}/`, image: socialImage,
   telephone: "+1-514-504-2139", email: "escape@amazemontreal.com", priceRange: "$$",
-  servesCuisine: ["Cocktails", "Wine", "Small plates"], menu: "https://www.amazemontreal.com/old-port-menu",
+  servesCuisine: ["Cocktails", "Wine", "Small plates"], menu: `${origin}/menu/`, hasMap: mapsUrl,
   address: { "@type": "PostalAddress", streetAddress: "480 Rue Saint-Jean", addressLocality: "Montréal", addressRegion: "QC", postalCode: "H2Y 2S3", addressCountry: "CA" },
   geo: { "@type": "GeoCoordinates", latitude: 45.5027776, longitude: -73.5577795 },
   openingHoursSpecification: [
@@ -20,12 +21,13 @@ const localBusiness = {
   sameAs: ["https://www.amazemontreal.com/old-port-escape-room-restaurant", "https://www.instagram.com/amazemontreal/", "https://www.facebook.com/amazemontreal"],
 };
 const organization = { "@type": "Organization", "@id": "https://www.amazemontreal.com/#organization", name: "A\\Maze Montréal", url: "https://www.amazemontreal.com/", logo: `${origin}/images/amaze-official-logo.webp` };
-const webPage = (path, name, language) => ({ "@type": "WebPage", "@id": `${origin}${path}#page`, name, url: `${origin}${path}`, about: { "@id": `${origin}/#bar` }, inLanguage: language });
+const webSite = { "@type": "WebSite", "@id": `${origin}/#website`, name: "Inventions by A\\Maze", alternateName: "Inventions par A\\Maze", url: `${origin}/`, publisher: { "@id": "https://www.amazemontreal.com/#organization" }, inLanguage: ["en-CA", "fr-CA"] };
+const webPage = (path, name, language) => ({ "@type": "WebPage", "@id": `${origin}${path}#page`, name, url: `${origin}${path}`, about: { "@id": `${origin}/#bar` }, isPartOf: { "@id": `${origin}/#website` }, inLanguage: language });
 const service = (name, url) => ({ "@type": "Service", name, provider: { "@id": "https://www.amazemontreal.com/#organization" }, areaServed: "Montréal", url });
 
 const routes = [
-  { path: "/", output: "index.html", locale: "en-CA", lang: "en", alternatePath: "/fr/", title: "Cocktail Bar in Old Montreal | Inventions by A\\Maze", description: "A Tesla-inspired cocktail bar inside A\\Maze Old Port. Original cocktails, small plates and zero-proof drinks—no escape game required.", graph: [localBusiness, organization] },
-  { path: "/fr/", output: "fr/index.html", locale: "fr-CA", lang: "fr", alternatePath: "/", title: "Bar à cocktails dans le Vieux-Montréal | Inventions par A\\Maze", description: "Un bar à cocktails inspiré de Tesla chez A\\Maze Vieux-Port. Cocktails originaux, bouchées et options sans alcool—aucun jeu requis.", graph: [{ ...localBusiness, name: "Inventions par A\\Maze", description: "Bar à cocktails inspiré de Nikola Tesla dans le Vieux-Montréal; aucun jeu d’évasion requis." }, organization] },
+  { path: "/", output: "index.html", locale: "en-CA", lang: "en", alternatePath: "/fr/", title: "Cocktail Bar in Old Montreal | Inventions by A\\Maze", description: "A Tesla-inspired cocktail bar inside A\\Maze Old Port. Original cocktails, small plates and zero-proof drinks—no escape game required.", graph: [webSite, localBusiness, organization] },
+  { path: "/fr/", output: "fr/index.html", locale: "fr-CA", lang: "fr", alternatePath: "/", title: "Bar à cocktails dans le Vieux-Montréal | Inventions par A\\Maze", description: "Un bar à cocktails inspiré de Tesla chez A\\Maze Vieux-Port. Cocktails originaux, bouchées et options sans alcool—aucun jeu requis.", graph: [webSite, { ...localBusiness, name: "Inventions par A\\Maze", description: "Bar à cocktails inspiré de Nikola Tesla dans le Vieux-Montréal; aucun jeu d’évasion requis.", menu: `${origin}/fr/menu/` }, organization] },
   { path: "/cocktail-bar-old-montreal/", output: "cocktail-bar-old-montreal/index.html", locale: "en-CA", lang: "en", alternatePath: "/fr/bar-a-cocktails-vieux-montreal/", title: "Tesla-Inspired Cocktail Bar in Old Montreal | Inventions", description: "Visit Inventions, an intimate cocktail bar hidden inside A\\Maze Old Port in Montréal. Walk-ins welcome; no escape game required.", graph: [webPage("/cocktail-bar-old-montreal/", "Cocktail bar in Old Montreal", "en-CA"), localBusiness, organization] },
   { path: "/fr/bar-a-cocktails-vieux-montreal/", output: "fr/bar-a-cocktails-vieux-montreal/index.html", locale: "fr-CA", lang: "fr", alternatePath: "/cocktail-bar-old-montreal/", title: "Bar à cocktails dans le Vieux-Montréal | Inventions", description: "Visitez Inventions, un bar à cocktails intime caché chez A\\Maze Vieux-Port à Montréal. Aucun jeu d’évasion requis.", graph: [webPage("/fr/bar-a-cocktails-vieux-montreal/", "Bar à cocktails dans le Vieux-Montréal", "fr-CA"), localBusiness, organization] },
   { path: "/menu/", output: "menu/index.html", locale: "en-CA", lang: "en", alternatePath: "/fr/menu/", title: "Cocktail Menu in Old Montreal | Inventions by A\\Maze", description: "Explore Tesla-inspired cocktails, zero-proof drinks, wine, local beer and small plates at Inventions in Old Montreal.", graph: [webPage("/menu/", "Inventions cocktail menu", "en-CA"), { "@type": "Menu", name: "Inventions menu", url: `${origin}/menu/` }, localBusiness, organization] },
@@ -67,11 +69,12 @@ for (const route of routes) {
   await writeFile(target, buildHtml(route));
 }
 await writeFile(new URL("404.html", outputDirectory), buildHtml(routes[0], true));
-await writeFile(new URL("robots.txt", outputDirectory), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+await writeFile(new URL("robots.txt", outputDirectory), `User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${routes.map((route) => `  <url>
     <loc>${absolute(route.path)}</loc>
+    <lastmod>2026-09-06</lastmod>
     <xhtml:link rel="alternate" hreflang="${route.locale}" href="${absolute(route.path)}" />
     <xhtml:link rel="alternate" hreflang="${route.locale === "fr-CA" ? "en-CA" : "fr-CA"}" href="${absolute(route.alternatePath)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${route.locale === "fr-CA" ? absolute(route.alternatePath) : absolute(route.path)}" />

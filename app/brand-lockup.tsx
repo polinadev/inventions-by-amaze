@@ -10,19 +10,22 @@ type BrandLockupProps = {
 };
 
 export function BrandLockup({ locale = "en", compact = false, className = "" }: BrandLockupProps) {
+  const artwork = compact ? "images/inventions-primary-wordmark-compact.webp" : "images/inventions-primary-wordmark.webp";
+  const dimensions = compact ? { width: 560, height: 281 } : { width: 2120, height: 1062 };
+
   return (
-    <span className={`brand-system-lockup${compact ? " brand-system-lockup-compact" : ""}${className ? ` ${className}` : ""}`} role="img" aria-label={locale === "fr" ? "Inventions par A Maze" : "Inventions by A Maze"}>
+    <span className={`brand-system-lockup${compact ? " brand-system-lockup-compact" : ""}${className ? ` ${className}` : ""}`} role="img" aria-label={locale === "fr" ? "Logo Inventions A Maze" : "Inventions A Maze logo"}>
       <span className="brand-system-art" aria-hidden="true">
         <img
-          src={sitePath("images/inventions-primary-wordmark.webp")}
+          src={sitePath(artwork)}
+          srcSet={compact ? undefined : `${sitePath("images/inventions-primary-wordmark-640.webp")} 640w, ${sitePath("images/inventions-primary-wordmark-1280.webp")} 1280w, ${sitePath("images/inventions-primary-wordmark.webp")} 2120w`}
+          sizes={compact ? undefined : "(max-width: 640px) 320px, (max-width: 1200px) 52vw, 760px"}
           alt=""
-          width="1014"
-          height="416"
+          width={dimensions.width}
+          height={dimensions.height}
+          fetchPriority={compact ? undefined : "high"}
+          decoding="async"
         />
-      </span>
-      <span className="brand-system-parent" aria-hidden="true">
-        <span>{locale === "fr" ? "PAR" : "BY"}</span>
-        <img src={sitePath("images/amaze-official-logo.webp")} alt="" width="1000" height="203" />
       </span>
     </span>
   );

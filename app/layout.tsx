@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://polinadev.github.io/inventions-by-amaze/"),
+  metadataBase: new URL("https://inventionsmtl.com/"),
   title: "Cocktail Bar in Old Montreal | Inventions by A\\Maze",
   description:
     "A Tesla-inspired cocktail bar inside A\\Maze Old Port. Original cocktails, small plates and zero-proof drinks—no escape game required.",
@@ -18,7 +18,13 @@ export const metadata: Metadata = {
       alt: "Inventions by A Maze — cocktails, wine and escape games",
     }],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
