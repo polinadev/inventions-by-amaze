@@ -14,7 +14,7 @@ test("static pages are prerendered with bilingual SEO metadata", async () => {
   const faqFrench = await read("fr/faq/index.html");
 
   assert.match(english, /<html lang="en">/);
-  assert.match(english, /rel="canonical" href="https:\/\/inventionsmtl\.com\/"/);
+  assert.match(english, /rel="canonical" href="https:\/\/inventionsmtl\.ca\/"/);
   assert.match(english, /hreflang="fr-CA"/);
   assert.match(english, /application\/ld\+json/);
   assert.match(english, /Read its story/);
@@ -62,7 +62,7 @@ test("robots, sitemap and 404 are search-safe", async () => {
   const sitemap = await read("sitemap.xml");
   const notFound = await read("404.html");
   assert.match(robots, /User-agent: OAI-SearchBot[\s\S]*User-agent: PerplexityBot/);
-  assert.match(robots, /Sitemap: https:\/\/inventionsmtl\.com\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/inventionsmtl\.ca\/sitemap\.xml/);
   assert.equal((sitemap.match(/<url>/g) ?? []).length, 14);
   assert.match(sitemap, /hreflang="fr-CA"/);
   assert.equal((sitemap.match(/<lastmod>2026-09-06<\/lastmod>/g) ?? []).length, 14);
