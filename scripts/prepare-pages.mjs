@@ -3,7 +3,7 @@ import { renderPath } from "../pages-server/render.mjs";
 
 const outputDirectory = new URL("../pages-dist/", import.meta.url);
 const template = await readFile(new URL("index.html", outputDirectory), "utf8");
-const origin = "https://inventionsmtl.com";
+const origin = "https://inventionsmtl.ca";
 const socialImage = `${origin}/images/inventions-social-preview.png`;
 const mapsUrl = "https://www.google.com/maps/place/A%5CMaze:+Escape+Game+Old+Port/@45.5027813,-73.5603544,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc91b14b4dabe19:0x895ec0f0dc0294de!8m2!3d45.5027776!4d-73.5577795!16s%2Fg%2F11fst7nf7c";
 
