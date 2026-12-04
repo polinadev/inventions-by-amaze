@@ -4,7 +4,7 @@ Bilingual website for Inventions, the Nikola Tesla-inspired cocktail bar inside 
 
 ## Routes and production domain
 
-The canonical production origin is `https://inventionsmtl.com`. Until DNS and Cloudways are switched, the current GitHub Pages deployment remains the legacy preview:
+The canonical production origin is `https://inventionsmtl.ca`. Until DNS and Cloudways are switched, the current GitHub Pages deployment remains the legacy preview:
 
 - English: https://polinadev.github.io/inventions-by-amaze/
 - Français: https://polinadev.github.io/inventions-by-amaze/fr/
@@ -12,8 +12,8 @@ The canonical production origin is `https://inventionsmtl.com`. Until DNS and Cl
 - Événements de groupe: https://polinadev.github.io/inventions-by-amaze/fr/evenements-de-groupe/
 - Cocktail bar: https://polinadev.github.io/inventions-by-amaze/cocktail-bar-old-montreal/
 - Bar à cocktails: https://polinadev.github.io/inventions-by-amaze/fr/bar-a-cocktails-vieux-montreal/
-- Menu and permanent QR destination: `https://inventionsmtl.com/menu/`
-- French menu: `https://inventionsmtl.com/fr/menu/`
+- Menu and permanent QR destination: `https://inventionsmtl.ca/menu/`
+- French menu: `https://inventionsmtl.ca/fr/menu/`
 - Private events: `/private-events/` and `/fr/evenements-prives/`
 - Escape games: `/escape-games/` and `/fr/jeux-evasion/`
 - FAQ: `/faq/` and `/fr/faq/`
@@ -77,7 +77,7 @@ To build the Cloudways/custom-domain artifact at the web root:
 PAGES_BASE=/ npm run build:pages
 ```
 
-The printed on-location QR code should use `https://inventionsmtl.com/menu/`. This stable first-party URL opens the full interactive menu immediately and can later be redirected without reprinting the physical QR.
+The printed on-location QR code should use `https://inventionsmtl.ca/menu/`. This stable first-party URL opens the full interactive menu immediately and can later be redirected without reprinting the physical QR.
 
 ## Deployment
 
