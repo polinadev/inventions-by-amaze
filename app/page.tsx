@@ -43,7 +43,7 @@ const zeroProof: MenuItem[] = [
   { name: "Mikkeller", price: "$8", description: "Non-alcoholic beer", label: "0%" },
   { name: "Ginger Beer", price: "$5", description: "Spicy · bright · bubbly" },
   { name: "Grapefruit Juice", price: "$5", description: "Fresh · tart · citrus" },
-  { name: "Shirley Temple", price: "$7", description: "Grenadine · lime · ginger ale" },
+  { name: "Shirley Temple", price: "$7", description: "Grenadine · lime · ginger ale" }, { name: "Henry Gose Lightly", price: "$9", description: "Non-alcoholic beer", label: "0.3%" }, { name: "Avant-Garde Blonde", price: "$9", description: "Non-alcoholic beer", label: "<0.5%" }, { name: "Avant-Garde IPA", price: "$9", description: "Non-alcoholic beer", label: "<0.5%" }, { name: "Avant-Garde Framboise sûre et citron", price: "$9", description: "Non-alcoholic beer", label: "<0.5%" },
 ];
 
 const beer: MenuItem[] = [
@@ -65,7 +65,7 @@ const wine: MenuItem[] = [
 ];
 
 const bites: MenuItem[] = [
-  { name: "Chicken Jerky", price: "$10", description: "Marinated in Memento imperial stout · pickles · olives" },
+  { name: "The Gilded Duck", price: "$22", description: "Duck liver pâté · fig and olive crisps · candied orange · pickled vegetables" }, { name: "The Electric Sardine", price: "$17", description: "Portuguese sardines · 100% rye sourdough · pickled vegetables · lemon" }, { name: "Chicken Jerky", price: "$10", description: "Marinated in Memento imperial stout · pickles · olives" },
   { name: "House-Roasted Nuts", price: "$8", description: "Caramel · spice" },
   { name: "Olives or Pickles", price: "$6" },
 ];
@@ -121,7 +121,7 @@ const frText: Record<string, string> = {
   "Marlborough, New Zealand · lime · grapefruit · tropical fruit · mineral": "Marlborough, Nouvelle-Zélande · lime · pamplemousse · fruits tropicaux · minéral",
   "Moselle, France · bright bubbles · fresh acidity · mineral": "Moselle, France · bulles éclatantes · acidité fraîche · notes minérales",
   "Red": "Rouge", "Red · Organic": "Rouge · Bio", "Orange · Organic": "Orange · Bio", "White": "Blanc", "Sparkling": "Pétillant",
-  "Chicken Jerky": "Jerky de poulet BBQ",
+  "The Gilded Duck": "Le Canard Doré", "Duck liver pâté · fig and olive crisps · candied orange · pickled vegetables": "Pâté de foie de canard · craquelins aux figues et aux olives · orange confite · légumes marinés", "The Electric Sardine": "La Sardine Électrique", "Portuguese sardines · 100% rye sourdough · pickled vegetables · lemon": "Sardines portugaises · pain au levain 100 % seigle · assortiment de légumes marinés · citron", "Chicken Jerky": "Jerky de poulet BBQ",
   "Marinated in Memento imperial stout · pickles · olives": "Mariné dans la stout impériale Memento · cornichons · olives",
   "House-Roasted Nuts": "Noix rôties maison",
   "Caramel · spice": "Caramel · épices",
@@ -154,10 +154,10 @@ const frText: Record<string, string> = {
   "Combine a private game with drinks in the lounge for a team night, celebration or small corporate event in the Old Port.": "Combinez un jeu privé et des consommations dans le salon pour une soirée d’équipe, une célébration ou un petit événement d’entreprise au Vieux-Port.",
   "Plan a group event": "Planifier un événement de groupe", "Explore Old Port team building": "Découvrir les activités de groupe au Vieux-Port", "Find the": "Suivez le", "current.": "courant.", "Opening hours": "Heures d’ouverture",
   "Monday—Friday": "Lundi au vendredi", "2 pm—11 pm": "14 h à 23 h", "Saturday—Sunday": "Samedi et dimanche", "10 am—11 pm": "10 h à 23 h",
-  "Reservations are not taken by phone. Book online or email the team for help.": "Nous ne prenons pas de réservations par téléphone. Réservez en ligne ou écrivez à l’équipe si vous avez besoin d’aide.",
+  "We don’t take reservations by phone. Email or text the team — that’s the fastest way to reach us.": "Nous ne prenons pas de réservations par téléphone. Écrivez-nous ou envoyez un message texte — c’est le plus rapide.",
   "Arrive": "Accès", "Orange Line · a short walk through Old Montréal.": "Ligne orange · à quelques minutes de marche dans le Vieux-Montréal.", "Parking": "Stationnement",
   "Questions are answered fastest by email or text.": "Pour une réponse rapide, écrivez-nous par courriel ou texto.", "Access note": "Note sur l’accessibilité",
-  "The entrance has four steps. Tesla’s Enigmas includes stairs and flashing lights. The outdoor Shipping Empire route is wheelchair accessible and covers more than 1 km.": "L’entrée compte quatre marches. Les énigmes de Tesla comportent des escaliers et des lumières clignotantes. Le parcours extérieur Le secret d’un empire maritime est accessible en fauteuil roulant et s’étend sur plus de 1 km.",
+  "This location is accessible by stairs only and is not suitable for guests with limited mobility. Tesla’s Enigmas includes stairs and flashing lights. The outdoor Shipping Empire route is wheelchair accessible and covers more than 1 km.": "L’entrée est accessible uniquement par un escalier et ne convient malheureusement pas aux personnes à mobilité réduite. Les énigmes de Tesla comportent des escaliers et des lumières clignotantes. Le parcours extérieur Le secret d’un empire maritime est accessible en fauteuil roulant et s’étend sur plus de 1 km.",
   "Read the FAQ": "Consulter la FAQ", "Cocktails · Wine · Escape Games": "Cocktails · Vin · Jeux d’évasion", "Montréal Old Port": "Vieux-Port de Montréal", "Gift cards": "Cartes-cadeaux",
   "Menu and hours checked August 20, 2026 · Availability may change.": "Menu et horaires vérifiés le 20 août 2026 · Les disponibilités peuvent changer.",
 };
@@ -430,11 +430,11 @@ export function InventionsPage({ locale = "en" }: { locale?: Locale }) {
       <section className="visit-section section-shell" id="visit" aria-labelledby="visit-title">
         <div className="visit-intro"><div><p className="eyebrow">{isFr ? "Montréal · Vieux-Montréal" : "Montréal · Old Montreal"}</p><h2 id="visit-title">{isFr ? "Visiter Inventions" : "Visit Inventions"}</h2></div><a className="address-link" href={MAPS_URL} target="_blank" rel="noreferrer"><span>{isFr ? "480, rue Saint-Jean" : "480 Rue Saint-Jean"}<br />Montréal, QC H2Y 2S3</span><CtaArrow /></a></div>
         <div className="visit-details">
-          <div className="hours-card"><p className="eyebrow">{t("Opening hours")}</p><dl><div><dt>{t("Monday—Friday")}</dt><dd>{t("2 pm—11 pm")}</dd></div><div><dt>{t("Saturday—Sunday")}</dt><dd>{t("10 am—11 pm")}</dd></div></dl><p className="small-note">{t("Reservations are not taken by phone. Book online or email the team for help.")}</p></div>
+          <div className="hours-card"><p className="eyebrow">{t("Opening hours")}</p><dl><div><dt>{t("Monday—Friday")}</dt><dd>{t("2 pm—11 pm")}</dd></div><div><dt>{t("Saturday—Sunday")}</dt><dd>{t("10 am—11 pm")}</dd></div></dl><p className="small-note">{t("We don’t take reservations by phone. Email or text the team — that’s the fastest way to reach us.")}</p></div>
           <div className="arrival-card"><div><p className="eyebrow">{t("Arrive")}</p><h3>Square-Victoria–OACI</h3><p>{t("Orange Line · a short walk through Old Montréal.")}</p></div><div><p className="eyebrow">{t("Parking")}</p><p>{isFr ? "508–510, rue Saint-Jean, ou Indigo au 230, rue Saint-Sacrement." : "508–510 Rue Saint-Jean, or Indigo at 230 Rue Saint-Sacrement."}</p></div></div>
           <div className="contact-card"><p className="eyebrow">Contact</p><a href="mailto:escape@amazemontreal.com">escape@amazemontreal.com</a><a href="tel:+15145042139">+1 514 504 2139</a><p>{t("Questions are answered fastest by email or text.")}</p></div>
         </div>
-        <div className="access-note"><span>{t("Access note")}</span><p>{t("The entrance has four steps. Tesla’s Enigmas includes stairs and flashing lights. The outdoor Shipping Empire route is wheelchair accessible and covers more than 1 km.")}</p><a href={isFr ? "https://www.amazemontreal.com/fr/faq" : "https://www.amazemontreal.com/faq"} target="_blank" rel="noreferrer">{t("Read the FAQ")} <CtaArrow /></a></div>
+        <div className="access-note"><span>{t("Access note")}</span><p>{t("This location is accessible by stairs only and is not suitable for guests with limited mobility. Tesla’s Enigmas includes stairs and flashing lights. The outdoor Shipping Empire route is wheelchair accessible and covers more than 1 km.")}</p><a href={isFr ? "https://www.amazemontreal.com/fr/faq" : "https://www.amazemontreal.com/faq"} target="_blank" rel="noreferrer">{t("Read the FAQ")} <CtaArrow /></a></div>
       </section>
 
       <OrnamentDivider />

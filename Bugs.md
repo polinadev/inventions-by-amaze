@@ -31,7 +31,7 @@
 - `/menu/` and `/fr/menu/` open directly on the homepage-quality interactive menu, including complete glass artwork, expandable story cards, and bilingual taste profiles.
 - Responsive WebP variants now serve hero, venue, primary-wordmark, and cocktail artwork at sizes appropriate to the viewport.
 - Google review, footer-brand, and A\\Maze-family accessible names now match the visible content.
-- Canonical, Open Graph, JSON-LD, sitemap, and robots references now use `https://inventionsmtl.com`; the sitemap includes a release date and search-oriented AI crawlers are explicitly allowed.
+- Canonical, Open Graph, JSON-LD, sitemap, and robots references now use `https://inventionsmtl.ca`; the sitemap includes a release date and search-oriented AI crawlers are explicitly allowed.
 
 ## Known limitations
 

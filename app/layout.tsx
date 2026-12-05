@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://inventionsmtl.com/"),
+  metadataBase: new URL("https://inventionsmtl.ca/"),
   title: "Cocktail Bar in Old Montreal | Inventions by A\\Maze",
   description:
     "A Tesla-inspired cocktail bar inside A\\Maze Old Port. Original cocktails, small plates and zero-proof drinks—no escape game required.",
